@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="344" viewBox="0 0 360 344" fill="none">
+<title>Consumer profile and five complementary governance measures</title>
+<desc>Five numbered connection points surround a stylised profile document. The graphic is conceptual and does not depict a real Acxiom system.</desc>
+<defs>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#b4c6b8" stroke-width=".65"/></pattern>
+</defs>
+<!-- quiet orbital construction lines, one interconnected profile, no stages -->
+<circle cx="180" cy="164" r="109" stroke="#b9c9be" stroke-width=".8" stroke-dasharray="2 4"/>
+<circle cx="180" cy="164" r="92" stroke="#d7dfd7" stroke-width="1"/>
+<path d="M180 31V297M47 164H313" stroke="#cfd9cf" stroke-width=".65" stroke-dasharray="2 5"/>
+<!-- fine leaders, with no directional arrows -->
+<g stroke="#6e8d7e" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M43 69H86L125 109"/><path d="M317 69H274L235 109"/>
+ <path d="M43 241H84L123 206"/><path d="M317 241H276L237 206"/>
+ <path d="M180 307V267L180 234"/>
+</g>
+<!-- dossier: gently offset sheets, technical editorial linework -->
+<path d="M128 91H220L245 116V225H128Z" fill="#dce7dc" stroke="#668478" stroke-width="1.25"/>
+<path d="M116 102H215L239 126V237H116Z" fill="#eef1e8" stroke="#668478" stroke-width="1.2"/>
+<path d="M108 113H207L230 136V246H108Z" fill="#fbfaf5" stroke="#174a3e" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M207 113V136H230" stroke="#174a3e" stroke-width="1.4" stroke-linejoin="round"/>
+<!-- portrait and record lines -->
+<circle cx="145" cy="151" r="12" fill="#d4e4d7" stroke="#174a3e" stroke-width="1.3"/>
+<path d="M124 183C124 172 133 165 145 165S166 172 166 183" stroke="#174a3e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M177 150H215M177 158H207M177 173H214M177 181H202" stroke="#638575" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M123 195H215" stroke="#c5d3c7"/>
+<path d="M124 205H153M124 213H165M124 221H148" stroke="#638575" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M177 205H215V225H177Z" fill="url(#hatch)" stroke="#799589" stroke-width="1"/>
+<path d="M185 219L191 211L199 217L207 208" stroke="#9b633e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- connection junctions -->
+<g fill="#f7f6f0" stroke="#9b633e" stroke-width="1.3"><circle cx="125" cy="109" r="3.5"/><circle cx="235" cy="109" r="3.5"/><circle cx="123" cy="206" r="3.5"/><circle cx="237" cy="206" r="3.5"/><circle cx="180" cy="246" r="3.5"/></g>
+<!-- numbered plate references, not badges or stage numbers -->
+<g fill="#f7f6f0" stroke="#174a3e" stroke-width="1.15"><circle cx="29" cy="69" r="14"/><circle cx="331" cy="69" r="14"/><circle cx="29" cy="241" r="14"/><circle cx="331" cy="241" r="14"/><circle cx="180" cy="321" r="14"/></g>
+<g fill="#174a3e" font-family="Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle"><text x="29" y="73">01</text><text x="331" y="73">02</text><text x="29" y="245">03</text><text x="331" y="245">04</text><text x="180" y="325">05</text></g>
+<!-- understated annotation: the subject of governance -->
+<text x="180" y="266" fill="#4e6059" font-family="Arial,sans-serif" font-size="9.6" letter-spacing="1.1" text-anchor="middle" style="paint-order:stroke;stroke:#f7f6f0;stroke-width:3px;stroke-linejoin:round">CONSUMER PROFILE</text>
+</svg>

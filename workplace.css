@@ -1,0 +1,37 @@
+/* V4.20 | Workplace AI only. Native typography and open editorial structure. */
+.wa-case article{max-width:60rem}.wa-case .story{scroll-margin-top:7rem}.wa-case .story h2{margin:.5rem 0 .9rem}.wa-case article>.story{margin-top:clamp(2.8rem,5vw,4.4rem)}
+.wa-case .wa-rqs{border-top:1px solid var(--green);margin:1.4rem 0}.wa-rqs>div{display:grid;grid-template-columns:3rem 1fr;gap:.8rem;border-bottom:1px solid var(--line);padding:.85rem 0;align-items:baseline}.wa-rqs b{font-size:.77rem;letter-spacing:.1em;color:var(--accent)}.wa-case .wa-rqs p{margin:0}
+.wa-data-line{display:grid;grid-template-columns:minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr);align-items:center;gap:.65rem;margin:1.6rem 0;border-block:1px solid var(--line);padding:1.25rem 0}.wa-data-line strong{display:block;color:var(--green);font:400 clamp(1.9rem,4vw,3rem)/1.1 var(--serif)}.wa-data-line span:not(.wa-data-arrow){display:block;font-size:.8rem;color:var(--muted);margin-top:.35rem}.wa-data-arrow{color:#a87954;text-align:center}
+.wa-inset{border-left:2px solid #a87954;padding:.25rem 0 .25rem 1rem;margin:1.3rem 0;color:var(--muted)}.wa-case .wa-inset p{font-size:.93rem;margin:.35rem 0 0;line-height:1.65}.wa-inset strong{color:var(--green);font-size:.9rem}
+.wa-switch{margin:1.5rem 0 0}.wa-tablist{display:flex;flex-wrap:wrap;gap:.45rem;border-bottom:1px solid var(--line);padding-bottom:.65rem}.wa-tablist button{flex:1 1 7rem;min-height:44px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:.65rem .6rem;color:var(--green);font-size:.83rem;font-weight:650;text-align:center;line-height:1.35;transition:background .2s ease}.wa-tablist button[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.wa-tablist button[aria-selected=false]:hover{background:#e8f3ec}.wa-panel{padding-top:1rem}.wa-panel[hidden]{display:none!important}.wa-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(1rem,3vw,2.1rem);align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}.wa-visual svg{width:100%;height:auto;color:#236352}.wa-visual h3{font-size:clamp(1.35rem,2.2vw,1.8rem)}.wa-case .wa-visual p{font-size:.95rem;line-height:1.65;margin:.5rem 0 0}
+.wa-detail{margin:1.3rem 0 0;border-bottom:1px solid var(--line);padding-bottom:.7rem}.wa-detail summary{font-size:.9rem;font-weight:650;color:var(--green);padding:.5rem 0}.wa-case .wa-original{margin:1rem 0 0;box-shadow:none;background:transparent;padding:0;border:0}.wa-case .wa-original h3{margin:0 0 .8rem;font-size:clamp(1.35rem,2.4vw,1.95rem)}.wa-case .wa-original .enlarge{display:block;background:white;border:1px solid var(--line)}.wa-case .wa-original img{width:100%;height:auto;object-fit:contain}.wa-case .wa-original figcaption{padding:0;margin:.8rem 0 0;background:transparent;color:var(--muted);line-height:1.65;font-size:.82rem}.wa-original figcaption small{font-size:.75rem;margin:.2rem 0 0}
+.wa-profile-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:start;gap:1.6rem;border-block:1px solid var(--line);padding:1rem 0;margin:1.5rem 0 2rem}.wa-profile-list{display:grid;gap:.4rem;border:0;padding:0}.wa-profile-list button{display:grid;grid-template-columns:1fr auto;gap:.45rem .65rem;text-align:left;border:0;border-left:2px solid transparent;border-radius:0;padding:.65rem .65rem;background:transparent}.wa-profile-list button[aria-selected=true]{color:var(--green);background:#e6f0e9;border-color:var(--green)}.wa-profile-list button strong{font-variant-numeric:tabular-nums;font-weight:700}.wa-profile-track{height:5px;background:#d6e0d8;grid-column:1/-1}.wa-profile-track i{height:100%;display:block;background:var(--accent)}.wa-profile-description .wa-panel{padding:.5rem 0}.wa-profile-description h3{font-size:1.5rem;margin:.4rem 0}.wa-case .wa-profile-description p{font-size:.95rem;line-height:1.6}
+.wa-metrics{padding:.45rem 0 0;display:grid;gap:1.2rem}.wa-legend{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;font-size:.78rem;color:var(--muted)}.wa-legend span{display:flex;align-items:center;gap:.4rem}.wa-legend i{width:.8rem;height:.8rem;background:#b9c9bf}.wa-legend span:nth-child(2) i{background:var(--green)}.wa-metric h4{margin:0 0 .45rem;font-size:.9rem;color:var(--ink)}.wa-metric-bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;align-items:center;gap:.5rem;margin:.35rem 0;position:relative;height:1.2rem;font-size:.82rem;font-variant-numeric:tabular-nums}.wa-metric-bar:before{content:'';position:absolute;left:0;right:3.7rem;height:.72rem;background:#e8ede8}.wa-metric-bar i{display:block;height:.72rem;background:#b9c9bf;position:relative}.wa-metric-bar.wa-model i{background:var(--green)}.wa-metric-bar span{text-align:right}.wa-table{margin:.4rem 0 0}.wa-table .ax-table{min-width:490px}.wa-table .ax-table th,.wa-table .ax-table td{padding:.7rem .55rem}.wa-refs{padding-left:1.4rem;font-size:.91rem;line-height:1.55}.wa-refs li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:40rem){.wa-data-line{gap:.3rem;grid-template-columns:minmax(0,1fr) .7rem minmax(0,1fr) .7rem minmax(0,1fr)}.wa-data-line span:not(.wa-data-arrow){font-size:.72rem}.wa-visual,.wa-profile-picker{grid-template-columns:1fr;gap:.7rem}.wa-visual svg{max-width:220px;justify-self:center}.wa-tablist button{flex-basis:5rem;font-size:.77rem;padding:.55rem .3rem}.wa-profile-list button{font-size:.83rem;padding:.6rem}.wa-case .story{scroll-margin-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){.wa-tablist button{transition:none}}
+
+/* V4.21 | Workplace AI polish: more space above the study index, numbered figures,
+   and better internal padding for image cards and captions. */
+.wa-case>aside .ax-side{margin-bottom:1.5rem}
+.wa-case>aside .ax-side .review{margin-bottom:0}
+.wa-case .wa-original{margin:1.1rem 0 0;border:1px solid var(--line);background:#fff;padding:0;overflow:hidden;box-shadow:var(--rest)}
+.wa-case .wa-original .wa-figure-label{display:block;padding:1.05rem 1.15rem 0;margin:0;color:var(--accent)}
+.wa-case .wa-original h3{margin:0;padding:.32rem 1.15rem .95rem;font-size:clamp(1.35rem,2.4vw,1.95rem)}
+.wa-case .wa-original .enlarge{display:grid;grid-template-columns:1fr;gap:.75rem;padding:0 1.15rem .95rem;background:transparent;border:0;text-align:right}
+.wa-case .wa-original .enlarge img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--line);background:#fff}
+.wa-case .wa-original .enlarge span{display:block;margin:0;padding:0 .05rem 0 0;font-size:.82rem;line-height:1.35;color:var(--green)}
+.wa-case .wa-original figcaption{margin:0;padding:1rem 1.15rem 1.05rem;border-top:1px solid var(--line);background:#fbfcfa;color:var(--muted);line-height:1.68;font-size:.82rem}
+.wa-case .wa-original figcaption small{display:block;margin:.36rem 0 0;font-size:.75rem;line-height:1.55}
+@media(max-width:40rem){
+  .wa-case>aside .ax-side{margin-bottom:1.05rem}
+  .wa-case .wa-original .wa-figure-label{padding:.95rem .95rem 0}
+  .wa-case .wa-original h3{padding:.28rem .95rem .82rem}
+  .wa-case .wa-original .enlarge{padding:0 .95rem .85rem}
+  .wa-case .wa-original figcaption{padding:.92rem .95rem .96rem}
+}
+
+/* V4.22 | workplace AI refinements */
+.wa-case>aside .ax-side{padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.wa-case>aside .study-nav{margin-top:1rem}
+.detail-tags{max-width:52rem}
+.detail-tags span{white-space:normal}

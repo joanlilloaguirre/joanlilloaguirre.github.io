@@ -1,0 +1,53 @@
+/* V4.30: scoped strategic case study. Reuses approved study navigation and figure treatment. */
+.ms-case>aside .ax-side{padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.ms-case>aside .study-nav{margin-top:1rem}
+.ms-case article{min-width:0}.ms-case .story{scroll-margin-top:7rem}.ms-case .story p{overflow-wrap:break-word}
+.ms-case .ms-plate{margin:1.55rem 0 1.2rem;padding:1.1rem 0 1.3rem;background:transparent;border:0;border-block:1px solid var(--line);box-shadow:none;border-radius:0}
+.ms-case .ms-plate>.kicker,.ms-case .ms-label{margin:0 0 1rem;color:var(--accent);letter-spacing:.11em}
+.ms-case .ms-plate h3{margin:.4rem 0 .6rem;font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.ms-case .ms-plate figcaption{margin:1.15rem 0 0;padding:0;border:0;background:transparent;box-shadow:none;color:var(--muted);font-size:.83rem;line-height:1.65}
+.ms-product{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(0,1fr);align-items:start;gap:1.1rem;text-align:center}
+.ms-product-side svg{width:100%;height:auto;max-width:180px;color:#236352}.ms-product-side:last-child svg{color:#a87954}.ms-case .ms-product-side p{margin:0;font-size:.95rem;line-height:1.55}.ms-product-link{display:flex;align-items:center;justify-content:center;gap:.3rem;color:#a87954;padding-top:3rem}.ms-product-link span{height:1px;flex:1;background:#a87954}.ms-shared{text-align:center;border-top:1px solid var(--line);padding-top:.85rem;margin-top:1.1rem;color:var(--green);font-size:.84rem;font-weight:650}
+.ms-evidence{padding:.6rem 0 .9rem;border-bottom:1px solid var(--line)}.ms-evidence h3{margin:0 0 .3rem}.ms-case .ms-attribution{font-size:.83rem!important;color:var(--muted);line-height:1.55;margin:.35rem 0 1.15rem!important}.ms-bar{margin:.9rem 0;min-width:0}.ms-bar>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.88rem;line-height:1.4;margin-bottom:.45rem}.ms-bar b{color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}.ms-track{height:11px;background:#e4ebe5;overflow:hidden;border-radius:2px}.ms-track i{height:100%;display:block;background:#236352;transition:width .45s cubic-bezier(.2,.8,.2,1)}.ms-track i.amber{background:#b4764e}
+.ms-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;margin:1.45rem 0;border-top:1px solid var(--line)}.ms-indicators>div{border-bottom:1px solid var(--line);padding:1rem 0}.ms-indicators b{font-size:1.13rem;color:var(--green);display:inline-block;margin-right:.45rem}.ms-indicators span{font-size:.82rem;color:#53685b}.ms-case .ms-indicators p{font-size:.9rem;line-height:1.55;margin:.45rem 0 0}
+.ms-finance .ms-scenarios button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.ms-finance-chart{margin:1.1rem 0}.ms-finance-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;padding:1.05rem 0;border-block:1px solid var(--line)}.ms-finance-results span{display:block;color:var(--muted);font-size:.77rem;line-height:1.4}.ms-finance-results strong{display:block;font:400 clamp(1.2rem,2.25vw,1.9rem)/1.2 var(--serif);color:var(--green);margin-top:.4rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ms-finance-results strong.negative{color:#a15d38}.ms-range{display:grid;grid-template-columns:1fr auto;gap:.65rem;margin:1.3rem 0 .8rem;align-items:center;font-size:.86rem}.ms-range output{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}.ms-range input{grid-column:1/-1;width:100%;accent-color:#236352;min-height:28px;cursor:pointer}.ms-range>div{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}.ms-reset{border:1px solid var(--line);background:transparent;color:var(--green);border-radius:4px;padding:.65rem .85rem;font:inherit;font-size:.83rem;cursor:pointer}.ms-case button:focus-visible,.ms-case input:focus-visible{outline:2px solid #a46840;outline-offset:3px}
+.ms-roadmap{display:grid;gap:.55rem;font-size:.82rem}.ms-road-head,.ms-road-row{display:grid;grid-template-columns:minmax(5.5rem,1.6fr) repeat(6,minmax(0,1fr));gap:.3rem;align-items:center}.ms-road-head span{text-align:center;color:var(--muted);font-size:.72rem}.ms-road-row>span{line-height:1.3}.ms-road-track{grid-column:2/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;background:repeating-linear-gradient(90deg, #edf1ed 0, #edf1ed calc(100% / 6 - 1px), #d9e1d9 calc(100% / 6 - 1px), #d9e1d9 calc(100% / 6));min-height:24px}.ms-road-track i{height:24px;background:#236352;border-radius:2px}.ms-road-track i.amber{background:#b4764e}.ms-road-track i.sage{background:#73978a}.ms-decision{margin:1.3rem 0;padding:1rem 0;border-block:1px solid var(--line)}.ms-case .ms-decision p{font-size:1rem;color:var(--green);font-weight:600;line-height:1.7}
+@media(max-width:40rem){.ms-case .story{scroll-margin-top:1.5rem}.ms-product{gap:.65rem;grid-template-columns:minmax(0,1fr) 1.2rem minmax(0,1fr)}.ms-product-link{padding-top:2rem}.ms-product-link span{display:none}.ms-case .ms-product-side h3{font-size:1.15rem}.ms-case .ms-product-side p{font-size:.82rem}.ms-indicators{grid-template-columns:1fr}.ms-finance-results{gap:.5rem}.ms-finance-results span{font-size:.71rem}.ms-finance-results strong{font-size:1.12rem}.ms-road-head,.ms-road-row{grid-template-columns:minmax(4.5rem,1.6fr) repeat(6,minmax(0,1fr));gap:.2rem}.ms-road-track{gap:.2rem}.ms-road-row>span{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.ms-track i{transition:none}}
+.ms-bar>div:first-child>span{min-width:0;flex:1;overflow-wrap:break-word}.ms-bar>div:first-child>b{flex:0 0 auto;min-width:max-content}
+
+/* V4.31: compact product concept and native governance table. */
+.ms-case .ms-product-compact{margin:1.15rem 0;padding:.85rem 0 .9rem}
+.ms-case .ms-product-compact>.kicker{margin-bottom:.75rem}
+.ms-access-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.ms-access{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:.8rem;min-width:0}
+.ms-access+.ms-access{border-left:1px solid var(--line);padding-left:1.15rem}
+.ms-access svg{display:block;width:54px;height:54px}
+.ms-case .ms-access h3{margin:0 0 .22rem;font-size:clamp(1.05rem,1.7vw,1.32rem);line-height:1.25}
+.ms-case .ms-access p{margin:0;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.ms-case .ms-product-compact figcaption{margin:.75rem 0 0;font-size:.8rem}
+.ms-governance-table{margin:1.35rem 0 1.15rem;min-width:0}
+.ms-case .ms-governance-table .ms-label{margin-bottom:.65rem}
+.ms-case .ms-table-wrap{margin:0;max-width:100%;overflow-x:auto;border:1px solid var(--line);background:white}
+.ms-case .ms-gates{min-width:620px;table-layout:fixed;font-size:.83rem;line-height:1.5}
+.ms-case .ms-gates thead th{padding:.75rem .8rem;font-size:.76rem;vertical-align:bottom}
+.ms-case .ms-gates tbody th,.ms-case .ms-gates tbody td{padding:.85rem .8rem;overflow-wrap:break-word;vertical-align:top}
+.ms-case .ms-gates thead th:nth-child(1){width:21%}.ms-case .ms-gates thead th:nth-child(2){width:34%}.ms-case .ms-gates thead th:nth-child(3){width:25%}.ms-case .ms-gates thead th:nth-child(4){width:20%}
+.ms-case .ms-gates tbody th{width:auto;color:var(--green)}
+.ms-case .ms-table-caption{font-size:.83rem;line-height:1.65;color:var(--muted);margin:.7rem 0 0}
+.ms-case .ms-table-hint{display:none;margin:0 0 .5rem;font-size:.76rem;color:var(--muted)}
+.ms-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;padding:0!important;border:0!important}
+@media(max-width:48rem){.ms-case .ms-table-hint{display:block}}
+@media(max-width:40rem){.ms-access-pair{grid-template-columns:1fr;gap:.7rem}.ms-access{grid-template-columns:44px minmax(0,1fr);gap:.65rem}.ms-access svg{width:44px;height:44px}.ms-access+.ms-access{border-left:0;border-top:1px solid var(--line);padding: .65rem 0 0}.ms-case .ms-access h3{font-size:1.12rem}}
+.ms-case .ms-product-compact .ms-access p{margin:0!important;font-size:.86rem!important;line-height:1.45!important}
+.ms-case .ms-access{align-items:start}.ms-case .ms-access svg{align-self:center}
+.ms-case .ms-governance-table .ms-table-caption{font-size:.83rem!important;line-height:1.65!important;margin:.7rem 0 0!important}
+.ms-case .ms-governance-table .ms-table-hint{font-size:.76rem!important;line-height:1.4!important;margin:0 0 .5rem!important}
+
+/* V4.32 | Financial inputs in prose before the unchanged scenario explorer. */
+.ms-case .ms-assumptions{margin:1.45rem 0 1.1rem;padding:.9rem 0 0;border-top:1px solid var(--line)}
+.ms-case .ms-assumptions h3{margin:0 0 .65rem;font-size:clamp(1.3rem,2.1vw,1.65rem)}
+.ms-case .ms-assumption-list{padding-left:1.2rem;margin:.5rem 0 1rem}
+.ms-case .ms-assumption-list li{margin:.65rem 0;line-height:1.65;padding-left:.15rem;overflow-wrap:anywhere}
+.ms-case .ms-assumption-list li::marker{color:var(--accent)}
+.ms-case .ms-assumption-list strong{color:var(--green)}

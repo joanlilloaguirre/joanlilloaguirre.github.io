@@ -1,0 +1,259 @@
+/* Scoped styles for the Acxiom governance case study. No other portfolio page is affected. */
+.ax-hero .detail-intro h1{max-width:14ch;line-height:1.04}.ax-hero .lead{max-width:60ch}.ax-hero .detail-sidebar p{font-size:.96rem}.ax-side .review{font-size:.78rem;line-height:1.7}.ax-toc{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;margin-top:1.7rem;border-top:1px solid var(--line);padding-top:1.25rem}.ax-toc a{padding:.12rem 0;color:var(--muted);font-size:.82rem;font-weight:500;line-height:1.45;text-decoration:none}.ax-toc a:hover{text-decoration:underline;text-underline-offset:.2em;color:var(--green)}
+.ax-case article{max-width:60rem}.ax-case article .kicker{margin-bottom:.65rem}.ax-case article .story{scroll-margin-top:7rem}.ax-case article .story h2{margin:.5rem 0 .9rem}.ax-case article .story p{margin:.7rem 0 0}.ax-case article .story p+p{margin-top:1rem}.ax-case article>.question{max-width:20ch;margin-top:0}.ax-case article>.story:first-of-type{margin-top:2.7rem}.ax-case .method-list{margin-top:1.15rem}.ax-case .method-list li{margin-block:1.05rem}.ax-case figure{margin-block:2.6rem;background:#fff}.ax-case figure h3{margin:.25rem 0 1.3rem}.ax-case .ax-figure figcaption{font-size:.85rem}
+.ax-flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:1.5rem 0 1.7rem}.ax-flow-step{padding:1.1rem .85rem;position:relative;background:#edf2eb;border:1px solid #d5e0d5;min-height:13rem;transition:transform .28s ease,box-shadow .28s ease}.ax-flow-step:not(:last-child)::after{content:'→';position:absolute;right:-.9rem;top:44%;font-size:1.3rem;color:var(--green);z-index:1}.ax-flow-step h4{font:400 clamp(1.2rem,1.8vw,1.55rem)/1.15 var(--serif);margin:1rem 0 .5rem}.ax-flow-step p{font-size:.85rem!important;line-height:1.4!important;margin:0!important}.ax-flow-step small{display:block;color:#4f6c5e;font-weight:650;font-size:.75rem;margin-top:.7rem}.ax-flow-dark{background:var(--green);color:white;border-color:var(--green)}.ax-flow-dark small{color:#d7e9dd}.ax-step-no{font-size:.77rem;letter-spacing:.13em;font-weight:750;color:#527869}.ax-flow-dark .ax-step-no{color:#bfdfce}
+.ax-questions{margin:2rem 0 0;border-top:1px solid var(--green)}.ax-questions>div{display:grid;grid-template-columns:5.7rem 1fr;gap:.75rem 1rem;border-bottom:1px solid var(--line);padding:1.35rem 0;align-items:start}.ax-questions>div>span{grid-row:span 2;color:var(--accent);font-weight:750;letter-spacing:.1em;font-size:.75rem}.ax-questions h3{font-size:1.45rem}.ax-questions p{margin:.15rem 0 0!important;grid-column:2;font-size:1rem!important}
+.ax-table-wrap{overflow-x:auto;margin:2.55rem 0;border:1px solid #d4dfd4;background:white}.ax-table-wrap:focus-visible{outline:2px solid #ae5915}.ax-table{width:100%;margin:0!important;min-width:625px;font-size:.88rem;line-height:1.55;border-collapse:collapse}.ax-table caption{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;padding:1.2rem 1.25rem;border-bottom:1px solid var(--line);margin:0;background:#f8faf6}.ax-table thead th{padding:1rem 1.05rem;text-align:left;background:#e9efe8;vertical-align:bottom;color:var(--green);font-size:.78rem;letter-spacing:.02em}.ax-table tbody th,.ax-table tbody td{padding:1.03rem 1.05rem;text-align:left;vertical-align:top;border-bottom:1px solid #e1e7df}.ax-table tbody th{width:24%;font-weight:720;color:#26382d}.ax-table tr:last-child>*{border-bottom:0}.ax-table tbody tr:hover{background:#f7faf6}.ax-table .ax-muteddetail{font-size:.8rem}
+.ax-caveat{margin:2rem 0;padding:1.5rem 1.7rem;border-top:2px solid var(--green);background:#edf1e9}.ax-caveat p{margin:.35rem 0 0!important;max-width:75ch;font-size:.97rem!important;line-height:1.75!important}.ax-caveat .kicker{margin:0}.ax-caveat.ax-limits{margin-top:3rem}
+.ax-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1.5rem 0 0;padding-bottom:.7rem;border-bottom:1px solid var(--line)}.ax-tabs button{border:1px solid var(--line);background:#f4f6f2;color:var(--muted);padding:.8rem 1rem;text-align:left;font-size:.93rem;font-weight:700;min-height:48px;transition:background .22s,border-color .22s,transform .22s}.ax-tabs button[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.ax-tabs button:hover:not([aria-selected=true]){background:#e8efe7;transform:translateY(-2px)}.ax-tab-panel{min-height:17rem;padding:1.6rem .5rem .3rem}.ax-overline{font-size:.74rem;letter-spacing:.1em;color:var(--accent);font-weight:750}.ax-tab-panel h4{font:400 clamp(1.5rem,2.4vw,2.15rem)/1.2 var(--serif);margin:.7rem 0}.ax-tab-panel p{max-width:65ch!important;margin:.7rem 0 0!important}.ax-tab-ask{margin-top:1.35rem;padding:1rem 1.25rem;background:#edf2ea;display:grid;grid-template-columns:10rem 1fr;gap:1.1rem;font-size:.92rem;line-height:1.6}.ax-tab-ask b{color:var(--green)}
+.ax-lenses{margin:1.7rem 0 .6rem;border-bottom:1px solid var(--line)}.ax-lenses details{border-top:1px solid var(--line);padding:0}.ax-lenses summary{display:grid;grid-template-columns:10rem 1fr;align-items:baseline;gap:1.2rem;padding:1.3rem .8rem 1.25rem .25rem;list-style:none}.ax-lenses summary::-webkit-details-marker{display:none}.ax-lenses summary:after{content:'+';grid-column:3;color:var(--green);font-size:1.5rem;line-height:1}.ax-lenses details[open] summary:after{content:'−'}.ax-lenses summary span{font-size:.77rem;font-weight:750;letter-spacing:.055em;color:var(--accent)}.ax-lenses summary strong{font:400 clamp(1.25rem,2vw,1.7rem)/1.18 var(--serif);color:var(--ink)}.ax-lenses details[open]{background:#eaf0e8}.ax-lenses details p{padding:0 2rem 1rem 11.4rem;margin:0!important;font-size:.97rem!important}.ax-lenses details p:last-child{padding-bottom:1.3rem}
+.ax-microline{margin:1.15rem 0 2rem!important;font-size:.93rem!important;padding-left:1rem;border-left:2px solid var(--green)}.ax-rights-list{margin:1.2rem 0}.ax-rights-list>div{display:grid;grid-template-columns:4rem 1fr;gap:1.1rem;align-items:start;position:relative;padding:.9rem 0 1.65rem}.ax-rights-list>div:not(:last-child)::before{content:'';position:absolute;left:1.52rem;top:3.1rem;bottom:-.4rem;border-left:1px solid var(--line)}.ax-rights-list b{display:grid;place-items:center;background:var(--green);color:white;border-radius:100%;width:3.1rem;height:3.1rem;font-size:.77rem;letter-spacing:.05em}.ax-rights-list strong{display:block;font:400 clamp(1.3rem,2vw,1.75rem)/1.25 var(--serif)}.ax-rights-list small{font-size:.92rem;color:var(--muted);margin-top:.3rem;line-height:1.55}
+.ax-impact{margin:2rem 0 1rem;display:grid;border-top:1px solid var(--green)}.ax-impact section{padding:1.35rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:9rem 1fr;gap:0 1.2rem}.ax-impact section span{grid-row:span 2;font-size:.76rem;letter-spacing:.07em;color:var(--accent);font-weight:750}.ax-impact h3{font-size:1.6rem}.ax-impact p{grid-column:2;margin:.45rem 0 0!important;font-size:.98rem!important}.ax-conclusion{margin-top:3.4rem!important}.ax-pullquote{margin:2rem 0!important;padding:1.8rem 0;border-block:1px solid var(--green);font:400 clamp(1.65rem,2.75vw,2.55rem)/1.27 var(--serif);color:var(--green);letter-spacing:-.03em}.ax-sources{margin:3.1rem 0 0;padding-top:1.3rem;border-top:1px solid var(--line)}.ax-sources h2{margin:.45rem 0 1rem}.ax-sources p{font-size:.93rem!important}.ax-sources ol{padding-left:1.3rem;line-height:1.8;font-size:.85rem;color:var(--muted)}.ax-sources li{margin:.45rem 0}.ax-sources a{color:var(--green)}
+@media (hover:hover) and (pointer:fine){.ax-flow-step:hover{transform:translateY(-3px);box-shadow:0 9px 22px #1937291c}}
+@media(max-width:70rem){.ax-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-flow-step:nth-child(2)::after{display:none}.ax-lenses summary{grid-template-columns:8rem 1fr}.ax-lenses details p{padding-left:9.2rem}}
+@media(max-width:52rem){.ax-toc{display:none}.ax-case article{max-width:none}.ax-hero .detail-intro h1{max-width:17ch}.ax-lenses summary{grid-template-columns:8rem 1fr}}
+@media(max-width:40rem){.ax-flow-grid{grid-template-columns:1fr}.ax-flow-step{min-height:auto;padding:1.1rem}.ax-flow-step::after{display:none}.ax-flow-step h4{margin:.4rem 0}.ax-questions>div{grid-template-columns:1fr}.ax-questions>div>span{grid-row:1}.ax-questions h3,.ax-questions p{grid-column:1}.ax-questions h3{margin:0}.ax-tabs{grid-template-columns:1fr}.ax-tab-panel{min-height:0;padding:1.2rem 0}.ax-tab-ask{grid-template-columns:1fr;gap:.35rem}.ax-lenses summary{grid-template-columns:1fr;gap:.55rem}.ax-lenses summary:after{grid-column:2;grid-row:1 / 3}.ax-lenses details p{padding:0 1rem 1rem 1rem}.ax-impact section{grid-template-columns:1fr;gap:.35rem}.ax-impact section span{grid-row:1}.ax-impact h3,.ax-impact p{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.ax-flow-step,.ax-tabs button{transition:none!important;transform:none!important}}
+
+/* V4.1: editorial-only refinements requested for the Acxiom study. */
+/* The contents list is deliberately an unmistakable interactive navigation surface. */
+.ax-toc{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:.17rem;
+  margin-top:1.55rem;
+  padding:1.15rem .72rem .8rem;
+  border:1px solid #d5dfd5;
+  border-radius:12px;
+  background:linear-gradient(150deg,#f9faf7 0%,#edf2eb 100%);
+  box-shadow:0 12px 30px rgba(24,56,40,.055);
+  counter-reset:ax-toc-section;
+}
+.ax-toc>.kicker{padding:.02rem .56rem .75rem;letter-spacing:.14em}
+.ax-toc a{
+  display:grid;
+  grid-template-columns:1.5rem minmax(0,1fr) 1rem;
+  column-gap:.6rem;
+  align-items:center;
+  min-height:2.55rem;
+  width:100%;
+  padding:.48rem .6rem;
+  border-left:2px solid transparent;
+  border-radius:5px;
+  color:#334b3f;
+  text-decoration:none;
+  font-size:.8rem;
+  font-weight:600;
+  line-height:1.35;
+  cursor:pointer;
+  transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.ax-toc a::before{
+  counter-increment:ax-toc-section;
+  content:counter(ax-toc-section,decimal-leading-zero);
+  font-size:.67rem;
+  line-height:1;
+  font-weight:750;
+  letter-spacing:.03em;
+  color:#6b8477;
+}
+.ax-toc a::after{content:'↗';font-size:.92rem;font-weight:450;opacity:.56;justify-self:end;transition:opacity .22s ease,transform .22s ease}
+.ax-toc a:is(:hover,:focus-visible){
+  color:var(--green);
+  background:#e2ece4;
+  border-left-color:var(--green);
+  text-decoration:none;
+  transform:translateX(2px);
+  box-shadow:0 2px 6px rgba(21,59,39,.08);
+}
+.ax-toc a:is(:hover,:focus-visible)::after{opacity:1;transform:translate(1px,-1px)}
+.ax-toc a:focus-visible{outline:2px solid #ae5915;outline-offset:2px}
+/* Section selection now follows scroll position, not a stale URL target. */
+html:has(.ax-case){scroll-behavior:smooth}
+
+/* The two data types look selectable even before a visitor clicks. */
+.ax-tabs{gap:.65rem;margin-top:1.7rem;padding:.45rem;background:#eef2ec;border:1px solid #d5dfd5;border-radius:12px;box-shadow:inset 0 1px 3px rgba(20,52,36,.035)}
+.ax-tabs button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.7rem;
+  position:relative;
+  cursor:pointer;
+  min-height:3.85rem;
+  padding:1rem 1.15rem;
+  border:1px solid #b9cbbd;
+  border-radius:8px;
+  background:#fff;
+  color:#294a3a;
+  box-shadow:0 2px 6px rgba(27,54,39,.045);
+  text-align:left;
+  font-size:.93rem;
+  font-weight:700;
+  line-height:1.4;
+  transition:background .23s ease,border-color .23s ease,color .23s ease,transform .23s ease,box-shadow .23s ease;
+}
+.ax-tabs button::after{content:'↗';font-size:1.05rem;font-weight:550;opacity:.75;flex-shrink:0;transition:transform .23s ease,opacity .23s ease}
+.ax-tabs button[aria-selected="true"]{border-color:var(--green);background:var(--green);color:white;box-shadow:0 6px 16px rgba(23,74,62,.17)}
+.ax-tabs button[aria-selected="true"]::after{content:'✓';opacity:1}
+.ax-tabs button:hover:not([aria-selected="true"]){border-color:#648777;background:#e4ede3;transform:translateY(-2px);box-shadow:0 6px 12px rgba(23,74,62,.09)}
+.ax-tabs button:hover:not([aria-selected="true"])::after{transform:translate(1px,-1px);opacity:1}
+.ax-tabs button:focus-visible{outline:3px solid #ae5915;outline-offset:3px}
+.ax-tab-panel:not([hidden]){animation:ax-panel-enter .3s ease-out both}
+@keyframes ax-panel-enter{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Figure notes form a clearly differentiated secondary reading layer. */
+.ax-case .ax-figure figcaption{
+  margin-top:1.65rem;
+  padding:1.05rem 1.2rem 1.15rem 1.35rem;
+  border-top:0;
+  border-left:3px solid #87a892;
+  border-radius:0 6px 6px 0;
+  background:#edf2eb;
+  color:#425c4e;
+  font-size:.78rem;
+  line-height:1.65;
+  max-width:76ch;
+}
+.ax-case .ax-figure figcaption small{
+  display:block;
+  margin-top:.56rem;
+  padding-top:.45rem;
+  border-top:1px solid #d7e2d7;
+  color:#65776c;
+  font-size:.71rem;
+  line-height:1.55;
+}
+
+/* Figure 03: connectors occupy the whitespace BETWEEN numbered nodes. */
+.ax-rights-list>div:not(:last-child)::before{
+  content:'';
+  position:absolute;
+  left:1.55rem;
+  top:calc(.9rem + 3.1rem + .45rem);
+  bottom:-.45rem;
+  transform:translateX(-50%);
+  width:1px;
+  border:0;
+  background:#aac4b2;
+  pointer-events:none;
+  z-index:0;
+}
+.ax-rights-list b{position:relative;z-index:1;box-shadow:0 0 0 5px white}
+
+@media(max-width:52rem){
+  /* Keep the same useful contents links on touch devices instead of hiding them. */
+  .ax-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .4rem;padding:1rem .75rem}
+  .ax-toc>.kicker{grid-column:1/-1}
+  .ax-toc a{font-size:.79rem;min-height:2.8rem}
+}
+@media(max-width:35rem){
+  .ax-toc{grid-template-columns:1fr}
+  .ax-tabs{grid-template-columns:1fr}
+  .ax-tabs button{min-height:3.55rem}
+  .ax-case .ax-figure figcaption{padding:1rem 1.05rem 1rem 1.15rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html:has(.ax-case){scroll-behavior:auto}
+  .ax-toc a,.ax-toc a::after,.ax-tabs button,.ax-tabs button::after{transition:none!important;transform:none!important}
+  .ax-tab-panel:not([hidden]){animation:none!important}
+}
+
+.ax-toc a[aria-current="location"]{background:#dae8dd;border-left-color:#236352;color:#174a3e}
+
+/* V4.2, limited to Acxiom: independent sticky navigation and quiet figure notes. */
+.ax-case > aside > .side.ax-side{position:static;top:auto}
+.ax-case > aside{min-height:100%;align-self:stretch}
+.ax-case > aside > .ax-toc{
+  position:sticky;
+  top:calc(5.5rem + env(safe-area-inset-top,0px));
+  max-height:calc(100dvh - 6.75rem - env(safe-area-inset-top,0px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#becfc1 transparent;
+  margin-top:1.8rem;
+  z-index:2;
+}
+/* The note belongs to its figure semantically, but reads as secondary editorial metadata. */
+.ax-case .ax-figure figcaption{
+  margin-top:2.05rem;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#728078;
+  font-size:.75rem;
+  line-height:1.7;
+  max-width:76ch;
+  font-weight:400;
+}
+.ax-case .ax-figure figcaption small{
+  display:block;
+  margin-top:.24rem;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#919c95;
+  font-size:.70rem;
+  line-height:1.6;
+}
+@media (max-width:52rem){
+  .ax-case > aside > .ax-toc{
+    position:static;
+    top:auto;
+    max-height:none;
+    overflow:visible;
+    margin-top:1.7rem;
+  }
+}
+
+/* V4.13: small copper accent touches, intentionally scoped to Acxiom.
+   Academic copy, research diagrams and interaction behaviour remain unchanged. */
+.ax-case .ax-questions > div > span,
+.ax-case .ax-figure > .kicker,
+.ax-case .ax-lenses summary > span,
+.ax-case .ax-impact section > span,
+.ax-case .ax-overline{
+  color:#b4764e;
+}
+.ax-case .ax-flow-grid .ax-flow-step:nth-child(3){
+  border-top:2px solid #cb9870;
+}
+
+/* V4.19: a single unboxed editorial plate with live, wrapping HTML annotations.
+   Native SVG artwork contains no long text and does not dictate text layout. */
+.ax-case #findings .ax-microline{margin:1rem 0 0!important}
+.ax-case #controls{margin-top:clamp(2.1rem,3vw,2.85rem)}
+.ax-case #controls .ax-governance-plate{
+  margin:1.75rem 0 0;padding:1.15rem 0 1.2rem;
+  background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+}
+.ax-case #controls .ax-governance-plate>.kicker{margin:0 0 1.5rem;color:var(--accent);letter-spacing:.11em}
+.ax-governance-map{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);
+  grid-template-areas:'a art b' 'c art d' '. e .';
+  column-gap:clamp(.65rem,1.6vw,1.45rem);row-gap:1.15rem;align-items:center;
+}
+.ax-governance-art{grid-area:art;width:100%;height:auto;max-width:360px;justify-self:center;align-self:center;background:transparent;box-shadow:none;border:0}
+.ax-annotation{min-width:0;align-self:start;position:relative}
+.ax-annotation-1{grid-area:a}.ax-annotation-2{grid-area:b}.ax-annotation-3{grid-area:c}.ax-annotation-4{grid-area:d}.ax-annotation-5{grid-area:e;align-self:start;text-align:center}
+.ax-annotation-no{display:block;color:#9b633e;font-size:.73rem;font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+.ax-case #controls .ax-annotation h3{margin:0 0 .4rem;color:var(--green);font:400 clamp(1.13rem,1.48vw,1.4rem)/1.18 var(--serif);letter-spacing:-.02em;overflow-wrap:normal;text-wrap:pretty}
+.ax-case #controls .ax-annotation p{margin:0;font-size:.93rem;line-height:1.53;color:#35423d;overflow-wrap:break-word}
+.ax-annotation-1,.ax-annotation-3{text-align:right}
+.ax-case #controls .ax-governance-plate figcaption{margin:1.45rem 0 0;padding:0;max-width:78ch;color:var(--muted);font-size:.8rem;line-height:1.6;border:0;background:transparent;box-shadow:none}
+/* At narrower article widths the drawing remains full-size and the annotations
+   become a readable, two-column plate key. No tiny embedded type or horizontal scroll. */
+@media(max-width:72rem){
+ .ax-governance-map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'art art' 'a b' 'c d' 'e e';gap:1.25rem 1.5rem;align-items:start}
+ .ax-governance-art{width:min(100%,340px);margin:0 auto .2rem}
+ .ax-annotation-1,.ax-annotation-3,.ax-annotation-5{text-align:left}
+ .ax-annotation-5{max-width:42ch}
+}
+@media(max-width:24rem){
+ .ax-governance-map{grid-template-columns:1fr;grid-template-areas:'art' 'a' 'b' 'c' 'd' 'e';gap:1.1rem}
+ .ax-governance-art{max-width:290px}
+}

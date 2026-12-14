@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en-IE"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/><meta content="Two source-verified machine-learning investigations: classification and K-Means on shill-bidding data, plus regression on auction prices. Original figures and model metrics." name="description"/><title>Machine Learning in Online Auctions | Joan Lillo Aguirre</title><link href="../assets/jla.svg" rel="icon"/><link href="../style.css" rel="stylesheet"/><link href="../acxiom.css" rel="stylesheet"/><link href="../fraud.css" rel="stylesheet"/><link href="../study-index.css" rel="stylesheet"/><script defer="" src="../site.js"></script></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="frame nav"><a aria-label="Joan Lillo Aguirre home" class="mark" href="../index.html"><span aria-hidden="true" class="jla-symbol">JLA</span><span class="jla-name"><span>JOAN</span><span>LILLO</span><span>AGUIRRE</span></span></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../work.html">Work</a><a href="../approach.html">Approach</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav><span class="meta">Selected work · 2023–2026</span></div></header><main id="main">
+<section class="frame detail-hero ax-hero fd-hero"><div class="crumb"><a href="../work.html">All work</a> / Applied machine learning / Auction analytics</div><div class="detail-intro"><div><div class="eyebrow">Machine Learning · Auction Analytics · 2024</div><h1>Machine Learning in Online Auctions</h1><p class="lead">A comparative machine-learning investigation of online auctions, covering behavioural classification, exploratory clustering and closing-price prediction.</p><div class="topic-tags detail-tags"><span>EDA</span><span>Data Preparation</span><span>Classification</span><span>Clustering</span><span>SVM</span><span>Random Forest</span><span>K-Means</span><span>Regression</span><span>Model Evaluation</span></div></div><aside class="detail-sidebar fd-course-sidebar"><div class="fd-course-part"><span class="fd-mini-index">01</span><div><strong>Behaviour classification</strong><small>Shill Bidding Dataset · 6,321 records</small></div></div><div class="fd-course-part"><span class="fd-mini-index">02</span><div><strong>Price regression</strong><small>eBay Auction Data · 1,000 records</small></div></div></aside></div></section>
+<div class="frame split case ax-case fd-case"><aside><details class="fd-toc-details study-nav" open="">
+<summary><span>In this study</span><small>Jump to a section</small><span aria-hidden="true" class="fd-toc-chevron">⌄</span></summary>
+<nav aria-label="In this study" class="ax-toc study-toc-content">
+<a href="#overview">Project overview</a>
+<span class="fd-toc-group" aria-hidden="true">STUDY 01 · BIDDING BEHAVIOUR</span>
+<a href="#study-one">Signals and classification</a>
+<a href="#clusters">Clustering and validation</a>
+<span class="fd-toc-group" aria-hidden="true">STUDY 02 · AUCTION PRICES</span>
+<a href="#study-two">Price data and regression</a>
+<span class="study-divider" aria-hidden="true"></span>
+<a href="#conclusion">Conclusions</a>
+<span class="study-divider" aria-hidden="true"></span>
+<a href="#sources">Primary resources</a>
+</nav></details></aside>
+<article>
+<section class="story fd-overview" id="overview">
+<div class="kicker">PROJECT SCOPE</div>
+<h2>Examining bidding behaviour and auction prices</h2>
+<p>This project examines how different machine-learning methods can inform the analysis of online auctions. The first dataset supports classification of labelled bidding behaviour and exploratory clustering; the second supports regression to estimate final auction prices. Although the data and targets are separate, both studies require decisions about features, model selection and evaluation. Their findings are presented together to compare those approaches, not to suggest that the datasets were linked or that price predictions identify fraud.</p>
+<div aria-label="Choose a study" class="fd-two-track">
+<a aria-label="Explore bidding-behaviour study" class="fd-track fd-track-one" href="#study-one"><span class="fd-track-number">STUDY 01</span><strong>Shill bidding</strong><span>Classification and unsupervised grouping of bidder-auction behaviour.</span><small>6,321 records · SVM · Random Forest · K-Means</small><span class="fd-track-action">Explore behaviour ↗</span></a>
+<a aria-label="Open Auction price study" class="fd-track fd-track-two" href="#study-two"><span class="fd-track-number">STUDY 02</span><strong>Auction prices</strong><span>Regression models for predicting a continuous final selling price.</span><small>1,000 records · Linear regression · Trees · KNN</small><span class="fd-track-action">Explore prices ↗</span></a>
+</div>
+</section>
+<div aria-label="Study 01, shill bidding" class="fd-chapter fd-chapter-one" id="study-one">
+<span class="fd-chapter-no">01 / BEHAVIOURAL DATASET</span>
+<div><h2>Shill bidding: learning from behavioural patterns</h2><p>EDA, supervised classification and exploratory grouping of the dataset's recorded labels.</p></div>
+</div>
+<section class="story" id="problem"><span class="fd-anchor-alias" id="dataset"></span>
+<div class="kicker">PROBLEM &amp; DATA</div>
+<h2>Recognising suspicious bidding without assuming intent</h2>
+<p>Shill bidding occurs when a seller, or someone acting with the seller, bids to inflate an auction price. The difficulty is that rapid or repeated bids can also arise through legitimate competition. I examined whether engineered measures of bidder behaviour could distinguish the <em>labels in the source dataset</em>, rather than claiming to identify proven misconduct.</p>
+<p>The UCI Shill Bidding Dataset contains <strong>6,321 bidder-auction records</strong>, not 6,321 individual people or isolated bid events. It includes 1,054 distinct bidder IDs, 807 auction IDs, nine behavioural measurements and a binary <code>Class</code> target. No cells are missing.</p>
+<div class="fd-class-key" role="note" aria-label="Meaning of the original dataset labels">
+<div><span class="fd-key-swatch fd-key-normal" aria-hidden="true"></span><strong>Class 0</strong><span>Recorded normal bidding behaviour</span></div>
+<div><span class="fd-key-swatch fd-key-shill" aria-hidden="true"></span><strong>Class 1</strong><span>Recorded shill-bidding behaviour</span></div>
+</div>
+<p class="fd-class-caveat">These are labels supplied with the dataset. They describe its classification task, not independently proven fraud or a probability of misconduct.</p>
+<div class="fd-stats fd-stats-compact"><div><strong>6,321</strong><span>Bidder-auction records</span></div><div><strong>675</strong><span>Shill-labelled records · 10.68%</span></div><div><strong>1,054</strong><span>Distinct bidder IDs</span></div></div>
+<p>The remaining <strong>5,646 records</strong> carry the normal label (Class 0). Because the labels are imbalanced, accuracy alone is insufficient: predicting every record as normal would score <strong>89.32%</strong> on the full dataset without identifying any shill-labelled cases.</p>
+</section>
+<section class="story" id="signals">
+<div class="kicker">EXPLORATORY ANALYSIS</div>
+<h2>Identifying which behaviours distinguish the recorded classes</h2>
+<p>I inspected feature distributions, correlations and outliers before modelling. The strongest observed association with <code>Class</code> was <code>Successive_Outbidding</code> (Pearson r ≈ 0.901). This is an association within the supplied labels, not a causal explanation of fraud.</p>
+<figure class="fd-figure"><div class="kicker">FIGURE 01 / CLASS-CONDITIONAL SIGNALS</div><h3>Which signals separate the labelled groups?</h3><p class="fd-sub">Compare mean values of four recorded behavioural features for the two dataset classes. These are unitless feature values, not fraud probabilities.</p><div aria-label="Select a bidding signal" class="fd-switch" role="group"><button aria-pressed="true" data-signal="successive" type="button">Outbidding</button><button aria-pressed="false" data-signal="ratio" type="button">Bid ratio</button><button aria-pressed="false" data-signal="winning" type="button">Winning ratio</button><button aria-pressed="false" data-signal="tendency" type="button">Bidder tendency</button></div><div aria-live="polite" class="fd-signal-display" id="fd-signal-panel"><h4>Successive outbidding</h4><p>Successively outbidding one's own position is a strong discriminator in the supplied labelled dataset.</p><div class="fd-bar-row"><span>Normal label (0)</span><div class="fd-bar-track"><div class="fd-bar-fill" style="width:1.665%"></div></div><strong>0.017</strong></div><div class="fd-bar-row"><span>Shill label (1)</span><div class="fd-bar-track"><div class="fd-bar-fill positive" style="width:83.259%"></div></div><strong>0.833</strong></div><p class="fd-bar-note">The values are averages for the two original dataset labels, not probabilities of fraud.</p></div><figcaption>The chart shows averages calculated from all 6,321 source records. Class-specific differences are descriptive associations, not causal evidence of fraud.<small>Recalculated from the original CSV; same feature definitions used in the submitted notebook.</small></figcaption></figure>
+<p>One discrepancy matters: the positive class has a higher mean <code>Winning_Ratio</code> (0.865 versus 0.308), although the source dictionary describes shill bidders as rarely winning. This makes the codebook, label construction and operational meaning of the variables important parts of interpretation.</p>
+</section>
+<section class="story" id="modelling"><span class="fd-anchor-alias" id="performance"></span>
+<div class="kicker">SUPERVISED LEARNING</div>
+<h2>Comparing SVM and Random Forest on the same features</h2>
+<p>To establish an interpretable comparison, I used <code>Winning_Ratio</code> and <code>Successive_Outbidding</code> as inputs for a <strong>linear SVM</strong> and a <strong>10-tree Random Forest</strong>. The SVM seeks a separating margin; the forest combines decisions from multiple trees. The notebook uses an <strong>80/20 split</strong>, with training-only standardisation for the initial SVM.</p>
+<figure class="fd-figure fd-algo-figure"><div class="kicker">FIGURE 02 / LEARNING METHODS</div><h3>Two models, different decision logic</h3>
+<p class="fd-sub">Explore the role of the two models that were compared directly using the same two variables in the original notebook.</p>
+<div aria-label="Select a classification approach" class="fd-switch fd-algo-switch" role="group"><button aria-pressed="true" data-algo="svm" type="button">Linear SVM</button><button aria-pressed="false" data-algo="forest" type="button">Random Forest</button></div>
+<div aria-live="polite" class="fd-algo-panel" id="fd-algo-panel"><div aria-hidden="true" class="fd-algo-art"><svg viewbox="0 0 300 145"><g fill="#d78950"><circle cx="48" cy="43" r="8"></circle><circle cx="91" cy="25" r="8"></circle><circle cx="128" cy="50" r="8"></circle><circle cx="73" cy="78" r="8"></circle></g><g fill="#2a7f86"><circle cx="185" cy="110" r="8"></circle><circle cx="218" cy="84" r="8"></circle><circle cx="261" cy="111" r="8"></circle><circle cx="238" cy="53" r="8"></circle></g><path d="M128 130L180 10" stroke="#153f3d" stroke-width="3"></path><path d="M109 130L161 10M147 130L199 10" stroke="#96b5ae" stroke-dasharray="6 5" stroke-width="1.5"></path></svg></div><div><strong>Linear Support Vector Machine</strong><p>A supervised classifier seeking a separating margin between labelled observations. Here it uses <code>Winning_Ratio</code> and <code>Successive_Outbidding</code>, with features standardised using the training partition.</p><small>A simple decision boundary, not a reconstruction of actual fitted coordinates.</small></div></div><div aria-label="Explanation of the input variables" class="fd-feature-definitions">
+<div><code>Winning_Ratio</code><span>Share of the recorded auctions won by a bidder. Its meaning deserves care: Class 1 has a higher mean in this dataset despite the accompanying dictionary's description.</span></div>
+<div><code>Successive_Outbidding</code><span>A measure of repeatedly increasing one's own leading bid, a pattern used in the original dataset's suspicious-behaviour indicators.</span></div>
+</div>
+<figcaption>Conceptual learning-method illustration. It does not display a fitted decision surface or original model parameters.</figcaption></figure>
+<p>Both models reached <strong>97.87% test accuracy</strong> in the saved run. The SVM achieved <strong>82.55% precision</strong> and <strong>99.19% recall</strong> for Class 1, meaning that most positive-labelled records were found, although some normal-labelled records were flagged.</p>
+<figure class="fd-figure"><div class="kicker">FIGURE 03 / SVM CONFUSION MATRIX</div><h3>Where the SVM was right and wrong</h3><p class="fd-sub">Click any cell to see the operational meaning of the recorded prediction. Rows represent the actual test label; columns represent the model prediction.</p><div class="fd-matrix"><div class="fd-matrix-side"><span><b>TEST LABEL</b><br/>Normal (top row) · Shill (bottom row)</span><span><b>MODEL OUTPUT</b><br/>Predicted normal (left) · Flagged as shill (right)</span></div><div><div aria-label="Confusion matrix; click for interpretation" class="fd-matrix-grid" role="group"><button aria-pressed="true" data-outcome="tn" type="button"><span class="fd-n">1,115</span><small>Correct normal</small></button><button aria-pressed="false" data-outcome="fp" type="button"><span class="fd-n">26</span><small>False flags</small></button><button aria-pressed="false" data-outcome="fn" type="button"><span class="fd-n">1</span><small>Missed case</small></button><button aria-pressed="false" data-outcome="tp" type="button"><span class="fd-n">123</span><small>Detected cases</small></button></div></div></div><div aria-live="polite" class="fd-matrix-note"><strong>1,115 true negatives</strong><p>The classifier assigned the normal label to 1,115 records that were also labelled normal in the dataset.</p></div><figcaption>Original linear SVM experiment using Winning_Ratio and Successive_Outbidding: 80/20 random split, 1,265 test records, confusion matrix [[1,115, 26], [1, 123]]. This is label reproduction within the supplied dataset, not a field trial.<small>Counts extracted from the saved notebook output and independently recomputed.</small></figcaption></figure>
+<div aria-label="Original classification model results" class="fd-table-wrap" role="region" tabindex="0">
+<table class="fd-table fd-table-compact"><caption>TABLE A / ORIGINAL CLASSIFICATION RESULTS</caption><thead><tr><th>Model</th><th>Test accuracy</th><th>Shill-label F1</th><th>False flags / misses</th></tr></thead><tbody>
+<tr><th>Linear SVM</th><td class="numeric">97.87%</td><td class="numeric">0.901</td><td>26 / 1</td></tr>
+<tr><th>Random Forest</th><td class="numeric">97.87%</td><td class="numeric">0.900</td><td>24 / 3</td></tr>
+<tr><th>Always normal</th><td class="numeric">90.20%</td><td class="numeric">0.000</td><td>0 / 124</td></tr>
+</tbody></table>
+</div>
+<p class="fd-mini-explainer">All three rows use the same 1,265-record test set. <em>Accuracy</em> measures overall correct predictions. <em>Shill-label F1</em> balances how many shill-labelled cases were detected (recall) with how many flagged records actually carried that label (precision). <em>False flags / misses</em> gives the number of normal-labelled records incorrectly flagged and shill-labelled records missed. <em>Always normal</em> is a reference strategy that flags nobody, not a trained model.</p>
+</section>
+<section class="story" id="clusters">
+<div class="kicker">UNSUPERVISED EXPLORATION</div>
+<h2>Three K-Means groups reveal structure, not new fraud labels</h2>
+<p>K-Means grouped records using six behavioural indicators without consulting <code>Class</code>. Comparing the resulting groups with the existing labels revealed a concentration of positive cases in one cluster. That group also included many normal-labelled records, so it cannot be treated as a verified fraud category.</p>
+<figure class="fd-figure"><div class="kicker">FIGURE 04 / UNSUPERVISED GROUPING</div><h3>Exploring three behavioural groups</h3><p class="fd-sub">K-Means grouped the 6,321 records using six behavioural indicators without using their existing labels. The bars show how each group overlaps with those labels. Select a cluster to inspect the exact counts.</p>
+<div class="fd-cluster-legend" aria-label="Meaning of the two colours in the cluster bars"><span><i class="fd-key-swatch fd-key-normal" aria-hidden="true"></i> Normal label (Class 0)</span><span><i class="fd-key-swatch fd-key-shill" aria-hidden="true"></i> Shill-bidding label (Class 1)</span></div>
+<div aria-label="Explore the three groups" class="fd-clusters" role="group"><button aria-label="Cluster 0: 1,769 records, none with the shill-bidding label" aria-pressed="false" class="fd-cluster" data-cluster="a" type="button"><strong>Cluster 0<br/><small>1,769 records</small></strong><span class="fd-cluster-track"><span class="fd-cluster-fill" style="width:0%"></span></span><b>0.00%</b></button><button aria-label="Cluster 1: 2,645 records, 671 with the shill-bidding label, 25.37 percent" aria-pressed="true" class="fd-cluster" data-cluster="b" type="button"><strong>Cluster 1<br/><small>2,645 records</small></strong><span class="fd-cluster-track"><span class="fd-cluster-fill" style="width:25.37%"></span></span><b>25.37%</b></button><button aria-label="Cluster 2: 1,907 records, four with the shill-bidding label, 0.21 percent" aria-pressed="false" class="fd-cluster" data-cluster="c" type="button"><strong>Cluster 2<br/><small>1,907 records</small></strong><span class="fd-cluster-track"><span class="fd-cluster-fill" style="width:0.21%"></span></span><b>0.21%</b></button></div><div aria-live="polite" class="fd-cluster-readout" id="fd-cluster-description"><strong>Cluster 1:</strong> 671 of 2,645 records (25.37%) were already labelled as shill bidding (Class 1); the other 1,974 were labelled normal (Class 0). This shows where existing labels are concentrated, not a new fraud diagnosis.</div><figcaption>The orange portion is the share of records already labelled as shill bidding (Class 1) within each group. It is not the probability that a particular bidder committed fraud. Cluster numbers are arbitrary identifiers, not risk rankings.<small>Source: original 2024 Python notebook, cells 51 and 55 (K-Means assignments and class-by-cluster summary). Counts are taken from the saved output; no synthetic observations were added.</small></figcaption></figure>
+<figure class="fd-figure fd-authentic-figure" id="original-plots">
+<div class="kicker">FIGURE 05 / ORIGINAL NOTEBOOK FIGURES</div>
+<h3>Inspecting the six behavioural features</h3>
+<p class="fd-sub">Switch between the original class and cluster pair plots. Each image opens at its full original resolution. These are exploratory visualisations, not proof of fraudulent intent.</p>
+<div aria-label="Choose an original notebook plot" class="fd-pair-switch" role="group">
+<button aria-pressed="false" data-pairplot="classes" type="button">Dataset class labels</button>
+<button aria-pressed="true" data-pairplot="clusters" type="button">K-Means groups</button>
+</div>
+<button aria-label="Enlarge the selected original notebook figure" class="fd-zoom-trigger" title="Open full-resolution figure" type="button">
+<img alt="Original six-feature scatterplot matrix coloured by the dataset's binary class" class="fd-pair-image" data-pair-image="classes" height="1528" hidden="" loading="lazy" src="../assets/bidding-pairplot-classes.png" width="1549"/>
+<img alt="Original six-feature scatterplot matrix coloured by three K-Means groups" class="fd-pair-image" data-pair-image="clusters" height="1528" loading="lazy" src="../assets/bidding-pairplot-clusters.png" width="1550"/>
+<span aria-hidden="true" class="fd-zoom-hint">Enlarge original figure <b>↗</b></span>
+</button>
+<figcaption>Original figures exported from the executed 2024 notebook. The pair plots show distributions and overlap. Three groups were formed using unscaled variables; the elbow step used a different feature matrix.</figcaption>
+</figure>
+</section>
+<section class="story" id="audit"><span class="fd-anchor-alias" id="robustness"></span>
+<div class="kicker">REPRODUCIBILITY &amp; LIMITATIONS</div>
+<h2>Why the evaluation needs more than a headline score</h2>
+<p>Reviewing the original code revealed that a later five-classifier benchmark included <code>Record_ID</code> and <code>Auction_ID</code> among its inputs. Its near-perfect scores cannot be claimed as a clean measure of behavioural generalisation. The notebook's K-Means follow-up also predicts cluster assignments rather than independently verified fraud.</p>
+<p>The written report specifies a 75/25 split, but the executed initial SVM uses 80/20. I have reported the executed result and kept a separate portfolio re-check distinct from the original analysis.</p>
+<details class="fd-technical-detail"><summary>Methodological checks and supplementary re-evaluation <span aria-hidden="true">+</span></summary>
+<div><p>The 10-fold SVM cross-validation follows scaling of the whole training partition rather than fitting the scaler separately in each fold. The K-Means elbow step also uses a different feature matrix from the final six-feature model, which limits its use as direct validation of that choice.</p>
+<p>In an additional portfolio re-check, I removed identifiers and separated entire auctions or bidders between training and test. Across five holdouts, mean Class 1 F1 was 0.923 and 0.917 for the two-feature SVM, and 0.975 and 0.980 for a nine-feature Random Forest, respectively. These are <strong>new checks</strong>, not original assessment results or independent real-world validation; engineered labels can still reflect the same underlying signals.</p></div>
+</details>
+</section>
+<div aria-label="Study 02, auction prices" class="fd-chapter fd-chapter-two" id="study-two">
+<span class="fd-chapter-no">02 / PRICING DATASET</span>
+<div><h2>eBay auction prices: testing regression models</h2><p>A separate prediction target, a different dataset and a comparison of four regressors.</p></div>
+</div>
+<section class="story" id="price-question"><span class="fd-anchor-alias" id="price-exploration"></span>
+<div class="kicker">PRICE DATA &amp; EXPLORATION</div>
+<h2>Estimating closing prices using auction characteristics</h2>
+<p>The second CSV contains <strong>1,000 records</strong> and four numeric predictors: <code>Starting_Price</code>, <code>Number_of_Bidders</code>, <code>Auction_Duration_Days</code> and <code>Bidder_Activity</code>. The continuous target is <code>Final_Price</code>. Unlike the fraud task, this is a <strong>regression</strong> problem, assessed through prediction errors in dollars and explained variance.</p>
+<p>Starting and final prices have a positive correlation (<strong>Pearson r = 0.912</strong>) in this file. The notebook explored this relationship alongside auction durations; the interactive figure reproduces recorded duration averages rather than a forecast.</p>
+<figure class="fd-figure fd-price-chart"><div class="kicker">FIGURE 06 / PRICES BY AUCTION DURATION</div><h3>Price patterns across auction durations</h3><p class="fd-sub">Compare the recorded mean starting and final prices for auctions lasting one to fourteen days. Both series come directly from the original CSV.</p>
+<div aria-label="Choose displayed price series" class="fd-switch fd-price-switch" role="group">
+<button aria-pressed="true" data-price-series="both" type="button">Compare both</button>
+<button aria-pressed="false" data-price-series="final" type="button">Final price</button>
+<button aria-pressed="false" data-price-series="starting" type="button">Starting price</button>
+</div>
+<div aria-label="Compare average starting and final auction prices by duration" class="fd-chart-svg fd-chart-comparison" id="fd-price-chart" role="group">
+<div class="fd-price-legend"><span class="fd-legend-final">Final price</span><span class="fd-legend-start">Starting price</span><span class="fd-legend-note">Mean USD · 1 to 14 days</span></div>
+<svg aria-label="Mean starting and final prices for each auction duration from 1 to 14 days" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 700 236">
+<defs><lineargradient id="fd-delta-shade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e1a47d" stop-opacity=".23"></stop><stop offset="100%" stop-color="#55a5a0" stop-opacity=".06"></stop></lineargradient></defs>
+<g stroke="#e1e9e4" stroke-width="1"><path d="M54 33H668M54 88H668M54 143H668M54 198H668"></path></g>
+<g class="fd-price-axis"><text x="8" y="202">$30</text><text x="8" y="147">$50</text><text x="8" y="92">$70</text><text x="8" y="37">$90</text><text x="52" y="227">1 day</text><text x="343" y="227">7 days</text><text x="615" y="227">14 days</text></g>
+<path fill="url(#fd-delta-shade)" id="fd-price-between" stroke="none"></path>
+<path fill="none" id="fd-price-final-line" stroke="#d17a49" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"></path>
+<path fill="none" id="fd-price-start-line" stroke="#198782" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"></path>
+<g id="fd-price-points"></g></svg>
+<p class="fd-chart-value" id="fd-price-info">Both recorded series are shown together; the shaded gap illustrates the difference in their duration-group means.</p>
+</div>
+<figcaption>Descriptive means grouped by auction duration. The series is not a forecast and does not imply that changing auction length causes a particular price change. Dataset contains four negative <code>Final_Price</code> values; treat market realism with caution.</figcaption></figure>
+<p class="fd-data-quality">The original CSV contains <strong>four negative final prices</strong>. They remain in the submitted analysis, so the results are best interpreted as an educational modelling exercise rather than validated market-price predictions.</p>
+</section>
+<section class="story" id="price-results"><span class="fd-anchor-alias" id="price-method"></span>
+<div class="kicker">REGRESSION COMPARISON</div>
+<h2>Testing a linear benchmark against three flexible models</h2>
+<p>I compared <strong>Linear Regression</strong> with a <strong>Decision Tree</strong>, <strong>Random Forest</strong> and <strong>K-Nearest Neighbours</strong>. Trees can fit non-linear relationships, a forest aggregates trees, and KNN uses nearby training observations. The linear approach provides a useful benchmark for a dataset with a strong starting-to-final price relationship.</p>
+<p>With the original <strong>80/20 train-test split</strong>, linear regression had the lowest saved test RMSE (<strong>$9.92</strong>) and highest test R² (<strong>0.90</strong>). Its ten-fold mean cross-validation RMSE was <strong>$10.40</strong>. RMSE expresses typical error magnitude in dollars while penalising larger deviations.</p>
+<figure class="fd-figure fd-regression-figure"><div class="kicker">FIGURE 07 / REGRESSION MODEL COMPARISON</div><h3>Comparing four regression models</h3><p class="fd-sub">Select a model to see its test results and a plain-language interpretation. Lower RMSE is better; higher R² generally indicates more of the recorded variance is explained.</p>
+<div aria-label="Choose a regression model" class="fd-switch fd-regression-switch" role="group"><button aria-pressed="true" data-regressor="linear" type="button">Linear</button><button aria-pressed="false" data-regressor="tree" type="button">Decision tree</button><button aria-pressed="false" data-regressor="forest" type="button">Random forest</button><button aria-pressed="false" data-regressor="knn" type="button">KNN</button></div>
+<div aria-live="polite" class="fd-regression-panel" id="fd-regression-panel"><div class="fd-regression-metrics"><div><span>Test RMSE</span><strong>$9.92</strong><small>Lower error is better</small></div><div><span>Test R²</span><strong>0.90</strong><small>Higher explained variation</small></div></div><div><strong>Linear Regression</strong><p>The simplest benchmark performed best on the original test. The strong relationship between starting and final prices is consistent with the usefulness of a linear model here.</p></div></div>
+<figcaption>Values are the two-decimal results printed in the saved coursework notebook for the same 80/20 split. The decision-tree and default random-forest comparisons did not specify a random seed for their estimators; their exact output can vary on re-execution.</figcaption></figure>
+
+<p>Greater model complexity did not improve the saved test result. The dataset's implausible prices and lack of an independent external sample limit how far these scores can be generalised.</p>
+</section>
+<section class="story fd-conclusion" id="conclusion"><span class="fd-anchor-alias" id="implications"></span>
+<div class="kicker">INTERPRETATION</div>
+<h2>What these two investigations demonstrate about model choice</h2>
+<p>In the behavioural study, class imbalance and the confusion matrix mattered more than a high accuracy alone. K-Means helped explore variation but did not establish new fraud categories. In the price study, the simplest tested regressor performed best on the saved test set.</p>
+<p>Across both datasets, I explored features, compared learning methods and examined where modelling results require qualification. A false fraud flag can affect someone's reputation; a weak price estimate can mislead a commercial decision. Both uses demand appropriate validation and human judgement before deployment.</p>
+<blockquote class="fd-pullquote">A model earns trust through the question it answers, the data it uses and the errors it can explain.</blockquote>
+</section>
+<section class="story" id="sources">
+<div class="kicker">EVIDENCE</div>
+<h2>Selected primary resources</h2>
+<p>The research uses the original written report, two executed Jupyter notebooks and their corresponding CSVs. Source documents remain private; the public resources below provide context for the published shill-bidding dataset and validation methods.</p>
+<details class="wa-detail research-bibliography"><summary>Research bibliography · 6 sources</summary><ol class="fd-source-list bibliography-list"><li><a href="https://archive.ics.uci.edu/dataset/562/shill+bidding+dataset">UCI Machine Learning Repository, Shill Bidding Dataset</a>. Source observations and feature definitions.</li>
+<li><a href="https://doi.org/10.5539/cis.v12n4p1">Alzahrani and Sadaoui (2019), Building High-Quality Auction Fraud Dataset</a>. Research context for the dataset's constructed labels.</li>
+<li><a href="https://scikit-learn.org/stable/modules/svm.html">Support Vector Machines</a>, <a href="https://scikit-learn.org/stable/modules/ensemble.html">Random Forests</a> and <a href="https://scikit-learn.org/stable/modules/clustering.html">K-Means</a>. Official scikit-learn references for the classification and clustering approaches.</li>
+<li><a href="https://scikit-learn.org/stable/modules/linear_model.html">Linear models</a>, <a href="https://scikit-learn.org/stable/modules/tree.html">decision trees</a> and <a href="https://scikit-learn.org/stable/modules/neighbors.html">nearest neighbours</a>. Methodology references for the auction-price regressors.</li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">Model validation and grouped cross-validation</a>. Relevant to the methodological re-check and repeated-participant risks.</li>
+<li>Original coursework evidence: the <em>Shill Bidding</em> and <em>eBay Auction Prices</em> Jupyter notebooks, their two datasets and the written study (private).</li></ol></details>
+</section>
+<dialog aria-label="Enlarged original data visualisation" class="fd-lightbox" id="fd-original-lightbox"><button aria-label="Close enlarged figure" class="fd-lightbox-close close" type="button">Close ×</button><button class="zoom" hidden="" type="button">Fit figure</button><div class="canvas"><img alt="Enlarged original exploratory plot" src="../assets/bidding-pairplot-clusters.png"/></div></dialog>
+</article></div><nav aria-label="More case studies" class="frame adjacent"><a href="acxiom-governance.html"><small>Previous study</small>What happens after the cookie banner?</a><a href="mixed-reality-strategy.html"><small>Next study</small>Mixed Reality for Cognitive Recovery at Work</a></nav></main>
+<footer><div class="frame foot"><div class="signature"><a class="mark" href="../index.html"><span aria-hidden="true" class="jla-symbol">JLA</span><strong>Joan Lillo Aguirre</strong></a><small>Data analytics · Human-centered AI · Technology strategy<br/>Dublin, Ireland</small></div><div><nav aria-label="Footer"><a href="../work.html">Work</a><a href="../approach.html">Approach</a><a href="../about.html">About</a><a href="../contact.html">Get in touch</a></nav><nav aria-label="Professional profiles and page navigation" class="social"><a href="https://www.linkedin.com/in/joan-lillo-aguirre-a81b40184/"><img class="social-icon" src="../assets/linkedin-mark.svg" alt="" aria-hidden="true" width="19" height="19"/>LinkedIn ↗</a><a href="https://github.com/joanlilloaguirre"><img class="social-icon" src="../assets/github-mark.svg" alt="" aria-hidden="true" width="19" height="19"/>GitHub ↗</a><a href="#top">Back to top ↑</a></nav></div></div><div class="frame copyright-line"><small>© 2026 Joan Lillo Aguirre. Portfolio presentation. Rights in underlying coursework and third-party materials remain with their respective holders.</small></div></footer>
+<script defer="" src="../fraud.js"></script></body></html>
